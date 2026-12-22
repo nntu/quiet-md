@@ -158,6 +158,7 @@ fn cloud_main() {
         };
         fdl_core::vfs::journal(true);
         crate::cloud::web::editing();
+        if !signed_in { crate::cloud::web::auto_connect(); }
         // Nothing here yet and signed out: the guides, as a folder of this browser, so the app
         // opens on something to read and try (signed in, the account's folders are the start).
         if !signed_in && (empty || crate::cloud::web::guides_partial()) {

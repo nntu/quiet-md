@@ -1198,7 +1198,14 @@ pub fn use_server(_base: Option<&str>, _cx: &mut App) { set_setup(None) }
 /// Connects to a server of the person's own with a connection link (or address and key), pasted: the
 /// worker pairs (across origins, nothing through quiet.md), then the page starts over on it, at
 /// Settings › Sync, where its folders come down.
-pub fn connect(text: &str, _cx: &mut App) {
+pub fn connect(text: &str, _cx: &mut App) { connect_link(text) }
+
+pub fn auto_connect() {
+    let link = web_sys::window().and_then(|w| js_sys::Reflect::get(&w, &"QUIET_SELFHOST_LINK".into()).ok()).and_then(|v| v.as_string());
+    if let Some(link) = link { connect_link(&link) }
+}
+
+fn connect_link(text: &str) {
     use fdl_core::app_url::Connection;
     let Some(c) = Connection::parse(text) else {
         // the server's address alone: what's missing and where to get it

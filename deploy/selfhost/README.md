@@ -23,7 +23,11 @@ Then start the services:
 docker compose up -d --build
 ```
 
-Open `http://localhost:8080`. For a public server, point a DNS name at the host, set `QUIET_SITE` in `.env` to that name (for example `notes.example.com`), then expose ports 80 and 443. Caddy obtains and renews the HTTPS certificate. Localhost uses HTTP, which browsers treat as a secure context for OPFS and service workers.
+Open `http://localhost:8080`. On its first visit, the browser client connects to the sync service automatically using `QUIET_KEY`; later visits reuse its saved session. Repeat this once in each browser or device. Desktop Quiet can still connect with `http://localhost:8080/pair#<QUIET_KEY>`.
+
+For a public server, point a DNS name at the host, set `QUIET_SITE` in `.env` to that name (for example `https://notes.example.com`), then expose ports 80 and 443. Caddy obtains and renews the HTTPS certificate. Localhost uses HTTP, which browsers treat as a secure context for OPFS and service workers.
+
+The web container serves the connection key to its browsers so first-visit pairing can happen automatically. Anyone who can access the web client can therefore connect to the server's shared owner account. Keep the site private to trusted users or protect it at the network/reverse-proxy layer.
 
 Connect a Quiet device from **Settings › Sync › Your own server**. Use the server address with the key from `.env` as the connection link:
 

@@ -13,8 +13,13 @@ COPY . .
 RUN --mount=type=cache,target=/usr/local/cargo/registry \
     --mount=type=cache,target=/usr/local/cargo/git \
     --mount=type=cache,target=/src/target \
-    CARGO_TARGET_DIR=/src/target web/build-cloud.sh /web
+    CARGO_TARGET_DIR=/src/target web/build-cloud.sh /web \
+    && python3 deploy/selfhost/inject-config.py /web/index.html \
+    && cp site/public/icon.png /web/icon.png
 
 FROM caddy:2-alpine
 COPY --from=build /web /srv
 COPY deploy/selfhost/Caddyfile /etc/caddy/Caddyfile
+COPY deploy/selfhost/web-entrypoint.sh /usr/local/bin/quiet-web-entrypoint
+RUN chmod +x /usr/local/bin/quiet-web-entrypoint
+ENTRYPOINT ["/usr/local/bin/quiet-web-entrypoint"]

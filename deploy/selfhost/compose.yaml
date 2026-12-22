@@ -20,6 +20,7 @@ services:
       - sync
     environment:
       QUIET_SITE: ${QUIET_SITE:-http://localhost:8080}
+      QUIET_KEY: ${QUIET_KEY:?Set QUIET_KEY in deploy/selfhost/.env}
     ports:
       - "80:80"
       - "443:443"
