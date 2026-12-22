@@ -1,0 +1,26 @@
+{$QUIET_SITE:http://localhost:8080} {
+	@sync path /v1/* /pair /pair/* /setup
+	handle @sync {
+		reverse_proxy sync:8787
+	}
+
+	@brotli path /z/*
+	handle @brotli {
+		rewrite * {path}.br
+		header Content-Encoding br
+		header Cache-Control "public, max-age=31536000, immutable"
+		@wasm path /z/*.wasm
+		header @wasm Content-Type application/wasm
+		@font path /z/*.ttf
+		header @font Content-Type font/ttf
+		root * /srv
+		file_server
+	}
+
+	@immutable path /a/*
+	header @immutable Cache-Control "public, max-age=31536000, immutable"
+	@entry path / /index.html /sw.js
+	header @entry Cache-Control no-cache
+	root * /srv
+	file_server
+}

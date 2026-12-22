@@ -1,0 +1,35 @@
+services:
+  sync:
+    build:
+      context: ../..
+      dockerfile: deploy/selfhost/sync.Dockerfile
+    restart: unless-stopped
+    environment:
+      QUIET_KEY: ${QUIET_KEY:?Set QUIET_KEY in deploy/selfhost/.env}
+    volumes:
+      - quiet-data:/data
+    expose:
+      - "8787"
+
+  web:
+    build:
+      context: ../..
+      dockerfile: deploy/selfhost/web.Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - sync
+    environment:
+      QUIET_SITE: ${QUIET_SITE:-http://localhost:8080}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "8080:8080"
+    volumes:
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  quiet-data:
+    name: quiet-selfhost-data
+  caddy-data:
+  caddy-config:

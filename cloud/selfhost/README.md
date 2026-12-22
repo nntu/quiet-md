@@ -1,5 +1,7 @@
 # Quiet sync server on your own Cloudflare account
 
+For a Docker self-hosted web client and sync server, see [deploy/selfhost](../../deploy/selfhost/README.md).
+
 Sync your Quiet folders through a server that runs on your own Cloudflare account. You don't need a Quiet account or a Google sign-in, and your files only pass through your account. The free Workers plan is enough. The design is in [docs/design/cloud-self-host.md](../../docs/design/cloud-self-host.md).
 
 ## The Deploy button (no command line)

@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <b>Sync free through your own Cloudflare account</b>: no credit card, and the web connects too. <a href="cloud/selfhost/README.md">Self-hosting in one click →</a>
+  <b>Sync free through your own server</b>: use Cloudflare's one-click deploy or run the web client and sync service with Docker. <a href="cloud/selfhost/README.md">Cloudflare guide →</a> · <a href="deploy/selfhost/README.md">Docker guide →</a>
 </p>
 
 <p align="center">

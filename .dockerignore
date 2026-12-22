@@ -1,0 +1,11 @@
+.git
+.codebase-memory
+.env
+deploy/selfhost/.env
+target
+dist-preview
+node_modules
+cloud/node_modules
+cloud/.wrangler
+cloud/web/public
+*.log

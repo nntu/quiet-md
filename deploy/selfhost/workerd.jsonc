@@ -1,0 +1,17 @@
+{
+  "name": "quiet-sync",
+  "main": "worker.js",
+  "no_bundle": true,
+  "compatibility_date": "2026-08-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Library", "Account", "Limiter", "Blobs"] }],
+  "vars": { "MODE": "selfhost", "SERVER_VERSION": "docker" },
+  "secrets": { "required": ["QUIET_KEY"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "quiet-sync", "database_id": "quiet-sync" }],
+  "durable_objects": { "bindings": [
+    { "name": "LIBRARY", "class_name": "Library" },
+    { "name": "ACCOUNT", "class_name": "Account" },
+    { "name": "LIMITER", "class_name": "Limiter" },
+    { "name": "BLOBS", "class_name": "Blobs" }
+  ] }
+}
